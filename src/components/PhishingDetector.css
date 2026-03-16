@@ -1,0 +1,207 @@
+.detector-container {
+  background: white;
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.input-section {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.url-input {
+  flex: 1;
+  padding: 14px 18px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: all 0.3s;
+}
+
+.url-input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102,126,234,0.15);
+}
+
+.analyze-btn {
+  padding: 14px 28px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  white-space: nowrap;
+}
+
+.analyze-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(102,126,234,0.4);
+}
+
+.analyze-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Result card */
+.result-card {
+  border-radius: 12px;
+  padding: 24px;
+  animation: slideIn 0.4s ease-out;
+}
+
+.result-card.safe       { background: #f1fff4; border: 2px solid #4caf50; }
+.result-card.suspicious { background: #fffde7; border: 2px solid #ff9800; }
+.result-card.danger     { background: #fff5f5; border: 2px solid #f44336; }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Verdict banner */
+.verdict-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 20px;
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.verdict-icon { font-size: 52px; line-height: 1; }
+
+.verdict-label {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 6px;
+}
+
+.verdict-sub {
+  font-size: 14px;
+  color: #555;
+  font-style: italic;
+  margin-bottom: 4px;
+}
+
+.verdict-confidence {
+  font-size: 13px;
+  font-weight: 600;
+  color: #667eea;
+}
+
+/* Risk bar */
+.risk-score {
+  background: white;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.risk-label {
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.risk-tag {
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.risk-tag.safe       { background: #e8f5e9; color: #2e7d32; }
+.risk-tag.suspicious { background: #fff3e0; color: #e65100; }
+.risk-tag.dangerous  { background: #ffebee; color: #c62828; }
+
+.risk-bar {
+  height: 20px;
+  background: #e0e0e0;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.risk-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4caf50 0%, #ff9800 55%, #f44336 100%);
+  transition: width 0.8s ease-out;
+  border-radius: 10px;
+}
+
+.risk-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #888;
+}
+
+/* Two column */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 620px) {
+  .two-col { grid-template-columns: 1fr; }
+  .input-section { flex-direction: column; }
+}
+
+.indicators {
+  background: white;
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.indicators h3 {
+  margin-bottom: 12px;
+  color: #333;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.indicators ul { list-style: none; }
+
+.indicators li {
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.indicators li.info    { background: #e3f2fd; color: #1565c0; }
+.indicators li.warning { background: #fff3e0; color: #bf360c; }
+.indicators li.danger  { background: #ffebee; color: #b71c1c; }
+
+.loading-ai {
+  color: #667eea;
+  font-size: 13px;
+  font-style: italic;
+  animation: pulse 1.2s infinite;
+}
+
+.ai-error { color: #f44336; font-size: 13px; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
